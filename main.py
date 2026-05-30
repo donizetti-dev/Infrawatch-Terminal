@@ -1,4 +1,8 @@
 from sobre import descricao
+from cadastro import cadastrar
+from monitoramento import monitora_sensor
+from monitoramento import monitora_sensor, ver_alertas
+from relatorio import gerador_relatorio
 
 import os
 import sys
@@ -18,23 +22,28 @@ def main():
                 ...
  
             if op == '1':
-                descricao()
+                print('Vazamentos subterrâneos causam desperdícios, prejuízos e podem comprometer a infraestrutura hídrica. O InfraWatch utiliza sensores inteligentes e dados ambientais orbitais para identificar sinais de risco e auxiliar na detecção precoce de possíveis vazamentos. Assim, conectamos tecnologia espacial à preservação dos recursos hídricos e à prevenção de problemas.')
                 voltar()
  
             if op == '2':
-                ...
+                cadastrar()
+                voltar()
            
             if op == '3':
-                ...
+                monitora_sensor()
+                voltar()
+
            
             if op == '4':
-                ...
+                ver_alertas()
+                voltar()
  
             if op == '5':
-                ...
+                gerador_relatorio()
+                voltar()
  
             if op == '6':
-                ...
+                print('FINALIZANDO')
  
  
        
@@ -61,12 +70,12 @@ def voltar():
     input('\nPressione ENTER para retornar ao MENU\n')
 
     os.system('cls')
-    for _ in range(3):
-        for pontos in range(4):
-            sys.stdout.write(f'\rRetornando{"." * pontos}')
-            # sys.stdout.flush()
-            time.sleep(0.4)
-    os.system('cls')
+    # for _ in range(3):
+    #     for pontos in range(4):
+    #         sys.stdout.write(f'\rRetornando{"." * pontos}')
+    #         # sys.stdout.flush()
+    #         time.sleep(0.4)
+    # os.system('cls')
     # print("\nConcluído!\n")
  
  

@@ -1,0 +1,5 @@
+areas = []
+umidades = []
+vibracoes = []
+monitoramentos = []
+alertas = []
