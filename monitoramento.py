@@ -1,14 +1,20 @@
 import dados
 import random
+import os
 
 def monitora_sensor():
-    lista = []
+    """Função usada para simulação de monitoramento das infraestruturas com valores randomicos. Validação de infraestruturas cadastradas e uso de try\catch(Except) para validação de input"""
+
     print(f'{"="*10}MONITORAMENTO DE SENSORES{"="*10}\n\n')
 
+    lista = []
+
+    #Validação de infraestrutuas
     if len(dados.areas) == 0:
         print('Não foi identificado nenhuma área cadastrada, cadastre na opção 2 primeiro\n')
         return
     
+    #Listagem de areas cadastradas
     print('Areas cadastradas: ')
     for i in range(len(dados.areas)):
         print(f'{i+1} - {dados.areas[i]}')
@@ -16,6 +22,7 @@ def monitora_sensor():
 
     op = input('\nDigite o número área que deseja monitorar: ')
 
+    #Validação de input
     try:
         op = int(op) - 1
 
@@ -23,7 +30,7 @@ def monitora_sensor():
         print('Erro no monitoramento! Identificado caractere diferente do esperado.')
         return
     
-
+    #Segunda validação de input
     if op not in lista:
         print('Número de área não encontrado, favor digite um número dentro do intervalo.')
         return
@@ -43,10 +50,12 @@ def monitora_sensor():
     dados.umidades.append(umidade)
     dados.vibracoes.append(vibracao)
 
+    os.system('cls')
+    #Mostra no terminal leitura simulada
     print(f'{" "*17}Leitura de {area}\n{"-"*50}\n\
 Umidade do solo: {umidade}%            Vibração: {vibracao}')
 
-
+    #Calcula nível de 'perigo' de cada monitoramento
     if umidade > 80 or vibracao > 6.0:
         dados.alertas.append(f"ALTO - {area} - Umidade: {umidade}% vibracao: {vibracao}")
         print('Nivel:  ***ALTO*** \n>> Verificar imediatamente!')
@@ -59,21 +68,20 @@ Umidade do solo: {umidade}%            Vibração: {vibracao}')
         print('Nivel:  ***BAIXO*** \n>> Situação normal!')
 
 
-# Opção 4 — Ver alertas
 def ver_alertas():
-    print(f'{"="*10}MONITORAMENTO DE SENSORES{"="*10}\n\n')
+    """Função utilizada para listar alertas inseridos no monitoramento"""
+    print(f'{"="*10}LISTAGEM DE ALERTAS{"="*10}\n\n')
 
+    #Valida se existe algum alerta
     if len(dados.alertas)==0:
         print('Nenhum alerta foi gerado ainda, realize monitoramentos na opção 3 para verificar leituras.')
         return 
     
+    #Lista alertas
     print(f'Total de alertas {len(dados.alertas)}\n')
-
     for i in range(len(dados.alertas)):
         print(f'  {i+1}. {dados.alertas[i]}')
 
 
 
 
-if __name__=="__main__":
-    monitora_sensor()
